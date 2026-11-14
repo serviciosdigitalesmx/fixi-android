@@ -32,8 +32,8 @@ android {
         applicationId = "mx.serviciosdigitalesmx.fixi"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "5.0.1"
+        versionCode = 8
+        versionName = "5.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "FIXI4V_API_BASE_URL", "\"\"")
@@ -179,7 +179,7 @@ tasks.withType<KotlinCompile>().configureEach {
             "com/techfix/app/ui/**",
             "com/techfix/app/FixoraApp.kt",
         )
-        "compileDebugUnitTestKotlin", "compileIntegrationUnitTestKotlin", "compileReleaseUnitTestKotlin" -> exclude(
+        "compileDebugUnitTestKotlin", "compileIntegrationUnitTestKotlin", "compileReleaseUnitTestKotlin", "compileProductionQaUnitTestKotlin" -> exclude(
             "com/techfix/app/auth/**",
             "com/techfix/app/core/**",
             "com/techfix/app/data/**",

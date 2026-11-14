@@ -1,6 +1,5 @@
 package com.techfix.app.core.designsystem
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -30,7 +29,8 @@ enum class FixiThemeMode(val label: String) {
     SYSTEM("Seguir sistema"), LIGHT("Claro"), DARK("Oscuro");
 
     companion object {
-        fun fromPreference(value: String?): FixiThemeMode = entries.firstOrNull { it.name == value } ?: SYSTEM
+        fun fromPreference(value: String?): FixiThemeMode = entries.firstOrNull { it.name == value } ?: LIGHT
+        fun fromStoredPreference(value: String?): FixiThemeMode = entries.firstOrNull { it.name == value } ?: LIGHT
     }
 }
 
@@ -42,7 +42,7 @@ data class FixiAppearanceController(
 )
 
 val LocalFixiAppearance = staticCompositionLocalOf {
-    FixiAppearanceController(FixiBrand.PETROLEUM, FixiThemeMode.SYSTEM, {}, {})
+    FixiAppearanceController(FixiBrand.PETROLEUM, FixiThemeMode.LIGHT, {}, {})
 }
 
 private val LightExtendedColors = ExtendedColors(
@@ -92,7 +92,7 @@ private val OfficialBrand = BrandPair(PrimaryLight, PrimaryContainerLight, Prima
 @Composable
 @Suppress("UNUSED_PARAMETER")
 fun FixoraTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = false,
     brand: FixiBrand = FixiBrand.PETROLEUM,
     appearance: FixiAppearanceController = LocalFixiAppearance.current,
     content: @Composable () -> Unit,
